@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>隧道检测平台</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">TUNNEL INSPECTION</p>
+          <h1>隧道检测平台</h1>
+          <p class="subtitle">上传图片或接入 RTSP 视频流，查看实时检测结果。</p>
+        </div>
+        <span id="serviceStatus" class="status-badge">检查服务中</span>
+      </header>
+
+      <section class="card">
+        <div class="card-heading">
+          <div>
+            <h2>图片检测</h2>
+            <p>支持 JPG、PNG 等常见图片格式。</p>
+          </div>
+        </div>
+
+        <div class="image-controls">
+          <label class="file-picker" for="imageFile">
+            <span id="fileName">选择图片</span>
+            <input id="imageFile" type="file" accept="image/*" />
+          </label>
+          <button id="imageInferButton" class="primary-button" type="button" disabled>
+            开始图片检测
+          </button>
+        </div>
+
+        <p id="imageMessage" class="message" role="status"></p>
+
+        <div class="image-preview-grid">
+          <div class="preview-panel">
+            <h3>原始图片</h3>
+            <div class="preview-box">
+              <span id="originalPlaceholder" class="placeholder">尚未选择图片</span>
+              <img id="originalImage" alt="原始图片预览" hidden />
+            </div>
+          </div>
+          <div class="preview-panel">
+            <h3>检测结果</h3>
+            <div class="preview-box">
+              <span id="resultPlaceholder" class="placeholder">检测结果将在这里显示</span>
+              <img id="resultImage" alt="图片检测结果" hidden />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-heading">
+          <div>
+            <h2>RTSP 视频流检测</h2>
+            <p>输入摄像机 RTSP 地址，启动后以 MJPEG 方式显示检测结果。</p>
+          </div>
+        </div>
+
+        <div class="stream-controls">
+          <label class="url-field" for="rtspUrl">
+            <span>RTSP 地址</span>
+            <input
+              id="rtspUrl"
+              type="text"
+              placeholder="rtsp://用户名:密码@摄像机IP:554/实际路径"
+              autocomplete="off"
+            />
+          </label>
+          <button id="startStreamButton" class="primary-button" type="button">开启检测</button>
+          <button id="stopStreamButton" class="secondary-button" type="button" disabled>关闭检测</button>
+        </div>
+
+        <p id="streamMessage" class="message" role="status"></p>
+
+        <div class="stream-box">
+          <span id="streamPlaceholder" class="placeholder">视频流未开启</span>
+          <img id="streamImage" alt="RTSP 视频检测结果" hidden />
+        </div>
+      </section>
+
+      <footer>
+        API 文档：<a href="/docs" target="_blank" rel="noreferrer">打开 Swagger</a>
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

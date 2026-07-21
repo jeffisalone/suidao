@@ -1,0 +1,11 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+opencv-python>=4.10
+numpy>=2.0
+Pillow>=10.0
+requests>=2.32
+torch>=2.0
+transformers>=4.45
+huggingface-hub>=0.25
+ultralytics>=8.3
